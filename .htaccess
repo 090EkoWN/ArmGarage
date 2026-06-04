@@ -1,0 +1,18 @@
+Options -Indexes
+RewriteEngine On
+
+# Serve static files from public/ directly
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redirect root to public/index.php
+RewriteRule ^$ public/index.php [L]
+
+# Allow direct access to public/ files
+RewriteRule ^public/ - [L]
+
+# Allow direct access to src/ files (admin/user pages)
+RewriteRule ^src/ - [L]
+
+# Fallback: semua ke public/index.php
+RewriteRule ^(.*)$ public/index.php [L]
