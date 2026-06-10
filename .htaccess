@@ -1,0 +1,12 @@
+Options -Indexes
+Options +FollowSymLinks
+
+RewriteEngine On
+
+# Jika file/folder nyata ada di disk → serve langsung (css, js, php, gambar)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Root request → public/index.php
+RewriteRule ^$ public/index.php [L]
